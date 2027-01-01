@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Letter From Dina</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgb(251, 167, 228);
+    font-family: Georgia, serif;
+    overflow: hidden;
+    transition: background 0.3s ease;
+}
+
+/* Page title */
+.page-title {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 32px;
+    color: white;
+    font-weight: normal;
+}
+
+/* Envelope */
+.container {
+    position: relative;
+    width: 280px;
+    height: 190px;
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+    width: 280px;
+    height: 170px;
+    background: #f8eee1;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ead8c4;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+/* Envelope flap */
+.flap {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 280px;
+    height: 100px;
+    background: #dfc7ad;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 4;
+}
+
+/* Pink heart */
+.heart {
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    border: none;
+    background: transparent;
+    color: #ff69a6;
+    font-size: 38px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.heart:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    width: 250px;
+    height: 145px;
+    padding: 20px;
+    background: #fffdf8;
+    color: #333;
+    overflow: auto;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    z-index: 1;
+    transition: transform 0.8s ease;
+}
+
+.container.open .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.container.open .letter {
+    transform: translateY(-160px);
+    z-index: 5;
+}
+
+.container.open .heart {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Leave letter button */
+.leave-button {
+    position: absolute;
+    top: 205px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 9px 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #555;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 7;
+}
+
+.container.open .leave-button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Colour picker */
+.color-controls {
+    position: fixed;
+    bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: Arial, sans-serif;
+    color: white;
+    font-size: 14px;
+}
+
+.color-controls input {
+    width: 45px;
+    height: 45px;
+    border: 3px solid white;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    background: transparent;
+}
+
+.color-controls input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.color-controls input::-webkit-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="page-title">Happy Birthday Lulu...</h1>
+
+<div class="container" id="envelope">
+
+    <div class="letter">
+        Happiest Birthday Lulu, 
+
+Not even words or numbers can describe how lucky I feel to have you in my life. I’m so happy you’re the person I can trust with my life. Even though it’s only been almost five years and we’ve been through a lot, I know that you’re one of the only people I can trust with my life and actually call you my best friend. Even saying that I love you to death won’t do justice for how much I love you and appreciate you in my life. I’m really happy that I can call you my bestfired and I’m even happier that we get to see each other at our best and worst. Happy Birthday Lulu, love you so much that not even the sky’s the limit <3.
+
+    </div>
+
+    <div class="envelope"></div>
+    <div class="flap"></div>
+
+    <button class="heart" onclick="openLetter()" aria-label="Open letter">
+        ♥
+    </button>
+
+    <button class="leave-button" onclick="closeLetter()">
+        Leave letter
+    </button>
+
+</div>
+
+
+<div class="color-controls">
+    <label for="bgColor">Choose your background colour</label>
+    <input
+        type="color"
+        id="bgColor"
+        value="#6495ED"
+        oninput="changeBackground()"
+    >
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("envelope").classList.add("open");
+}
+
+function closeLetter() {
+    document.getElementById("envelope").classList.remove("open");
+}
+
+function changeBackground() {
+    const color = document.getElementById("bgColor").value;
+    document.body.style.backgroundColor = color;
+}
+</script>
+
+</body>
+</html>
